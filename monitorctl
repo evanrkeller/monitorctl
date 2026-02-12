@@ -70,7 +70,7 @@ cmd_init() {
         selected_bus="$buses"
         echo "Found one monitor on bus $selected_bus."
     else
-        echo "Multiple monitors found on buses: $(echo $buses | tr '\n' ' ')"
+        echo "Multiple monitors found on buses: $(echo "$buses" | tr '\n' ' ')"
         printf "Which bus number to use? "
         read -r selected_bus
     fi
