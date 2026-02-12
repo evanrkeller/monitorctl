@@ -1,0 +1,20 @@
+#compdef monitorctl
+
+_monitorctl() {
+    local -a commands
+    commands=(
+        'init:Detect monitors and create config'
+        'on:Turn the monitor on'
+        'off:Turn the monitor off (standby)'
+        'bright:Set brightness to 75'
+        'dim:Set brightness to 0'
+        'day:Set color preset to daylight'
+        'night:Set warm color mode'
+        'status:Show current monitor settings'
+        'help:Show usage information'
+    )
+
+    _describe 'command' commands
+}
+
+_monitorctl "$@"

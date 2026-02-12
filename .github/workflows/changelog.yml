@@ -1,0 +1,9 @@
+name: Changelog
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  changelog:
+    uses: keller-solutions/.github/.github/workflows/changelog-version-check.yml@main

@@ -1,0 +1,65 @@
+.TH MONITORCTL 1 "2026-02-12" "monitorctl 1.0.0" "User Commands"
+.SH NAME
+monitorctl \- control an external monitor via DDC/CI
+.SH SYNOPSIS
+.B monitorctl
+.I command
+.SH DESCRIPTION
+.B monitorctl
+is a command-line tool for controlling external monitors over DDC/CI using ddcutil.
+It provides simple commands for power, brightness, and color management.
+.SH COMMANDS
+.TP
+.B init
+Detect connected monitors and create a configuration file.
+.TP
+.B on
+Turn the monitor on.
+.TP
+.B off
+Turn the monitor off (standby).
+.TP
+.B bright
+Set brightness to 75.
+.TP
+.B dim
+Set brightness to 0.
+.TP
+.B day
+Set the color preset to daylight.
+.TP
+.B night
+Set warm color mode by reducing blue and green gain.
+.TP
+.B status
+Show current monitor settings.
+.SH CONFIGURATION
+Configuration is stored in
+.IR ~/.config/monitorctl/config .
+Run
+.B monitorctl init
+to generate it.
+.PP
+The config file is a shell script that sets:
+.TP
+.B BUS
+The I2C bus number for the monitor.
+.SH ENVIRONMENT
+.TP
+.B MONITORCTL_BUS
+Override the I2C bus number from the config file.
+.TP
+.B MONITORCTL_DDCUTIL
+Override the path to the ddcutil binary.
+.SH DEPENDENCIES
+.B ddcutil
+(https://www.ddcutil.com/) must be installed.
+The
+.B i2c\-dev
+kernel module must be loaded and the user must have permission to access I2C devices.
+.SH SEE ALSO
+.BR ddcutil (1)
+.SH AUTHOR
+Evan Keller
+.SH LICENSE
+MIT License

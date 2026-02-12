@@ -1,0 +1,31 @@
+name: Feature Request
+description: Suggest an improvement or new command
+labels: ["enhancement"]
+
+body:
+  - type: textarea
+    id: value
+    attributes:
+      label: In order to...
+      description: What problem does this solve? What's the use case?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: I want...
+      description: Describe the feature or behavior you'd like
+    validations:
+      required: true
+
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance Criteria
+      description: How would we know this is done?
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: false

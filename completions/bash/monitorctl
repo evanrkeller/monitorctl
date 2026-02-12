@@ -1,0 +1,11 @@
+_monitorctl() {
+    local cur commands
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    commands="init on off bright dim day night status help"
+
+    if [[ $COMP_CWORD -eq 1 ]]; then
+        COMPREPLY=($(compgen -W "$commands" -- "$cur"))
+    fi
+}
+
+complete -F _monitorctl monitorctl
