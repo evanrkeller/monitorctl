@@ -90,6 +90,51 @@ Tab completion is available for bash and zsh (installed automatically by `make i
 | `MONITORCTL_BUS` | I2C bus number |
 | `MONITORCTL_DDCUTIL` | Path to ddcutil binary |
 
+## Automation with cron
+
+Use crontab to schedule monitor commands on a daily schedule:
+
+```bash
+crontab -e
+```
+
+```cron
+# Turn on and set brightness at 8am
+0 8 * * *  /usr/local/bin/monitorctl on
+5 8 * * *  /usr/local/bin/monitorctl bright
+
+# Dim at 10pm, off at midnight
+0 22 * * * /usr/local/bin/monitorctl dim
+0 0  * * * /usr/local/bin/monitorctl off
+```
+
+### Sunrise/sunset scheduling with sunwait (optional)
+
+[sunwait](https://github.com/risacher/sunwait) can trigger commands at sunrise and sunset instead of fixed times. It sleeps until the solar event occurs, then exits.
+
+**Install sunwait:**
+
+```bash
+git clone https://github.com/risacher/sunwait.git
+cd sunwait
+make
+sudo cp sunwait /usr/local/bin/
+```
+
+**Add to crontab:**
+
+Replace the coordinates below with your own latitude and longitude.
+
+```cron
+# Switch to day mode at civil sunrise
+0 4 * * * /usr/local/bin/sunwait wait rise civil 39.1N 84.5W; /usr/local/bin/monitorctl day
+
+# Switch to night mode at civil sunset
+0 15 * * * /usr/local/bin/sunwait wait set civil 39.1N 84.5W; /usr/local/bin/monitorctl night
+```
+
+The cron jobs start early (4am and 3pm) and sunwait sleeps until the actual sunrise or sunset occurs. Adjust the cron start times to be safely before the earliest possible sunrise/sunset for your location throughout the year.
+
 ## Man Page
 
 ```bash
